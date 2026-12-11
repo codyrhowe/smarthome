@@ -19,6 +19,7 @@ param(
     [string]$PodmanMode = "rootful",
 
     [switch]$IncludeNetworks,
+    [switch]$Restart,
     [switch]$DryRun
 )
 
@@ -88,28 +89,44 @@ if ($DryRun) {
     exit 0
 }
 
-foreach ($file in $UnitFiles) {
-    if ($PodmanMode -eq "rootless") {
-        scp -P $SshPort $file.FullName "${TargetHost}:${TargetDir}/$($file.Name)"
-    } else {
-        scp -P $SshPort $file.FullName "${TargetHost}:/tmp/$($file.Name)"
-        ssh -p $SshPort $TargetHost "sudo mv /tmp/$($file.Name) ${TargetDir}/$($file.Name) && sudo chown root:root ${TargetDir}/$($file.Name)"
-    }
-}
+$ContainerServices = @($UnitFiles | Where-Object { $_.Extension -eq ".container" } | ForEach-Object { [System.IO.Path]::GetFileNameWithoutExtension($_.Name) + ".service" })
 
-Write-Host "Reloading systemd daemon on $TargetHost..."
 if ($PodmanMode -eq "rootless") {
-    ssh -p $SshPort $TargetHost "systemctl --user daemon-reload"
+    foreach ($file in $UnitFiles) {
+        scp -P $SshPort $file.FullName "${TargetHost}:${TargetDir}/$($file.Name)"
+        if ($LASTEXITCODE -ne 0) { throw "Failed to upload $($file.Name)." }
+    }
+    $RemoteCmd = "systemctl --user daemon-reload"
+    if ($Restart -and $ContainerServices.Count -gt 0) {
+        $RemoteCmd += " && systemctl --user restart $($ContainerServices -join ' ')"
+    }
+    Write-Host "Reloading systemd daemon on $TargetHost..."
+    ssh -p $SshPort $TargetHost $RemoteCmd
+    if ($LASTEXITCODE -ne 0) { throw "Failed to reload/restart rootless services on $TargetHost." }
 } else {
-    ssh -p $SshPort $TargetHost "sudo systemctl daemon-reload"
+    $InstallSteps = @("sudo mkdir -p ${TargetDir}")
+    foreach ($file in $UnitFiles) {
+        scp -P $SshPort $file.FullName "${TargetHost}:/tmp/$($file.Name)"
+        if ($LASTEXITCODE -ne 0) { throw "Failed to upload $($file.Name)." }
+        $InstallSteps += "sudo install -m 0644 '/tmp/$($file.Name)' '${TargetDir}/$($file.Name)' && rm -f '/tmp/$($file.Name)'"
+    }
+    $InstallSteps += "sudo systemctl daemon-reload"
+    if ($Restart -and $ContainerServices.Count -gt 0) {
+        $InstallSteps += "sudo systemctl restart $($ContainerServices -join ' ')"
+        $InstallSteps += "sudo systemctl --no-pager status $($ContainerServices -join ' ')"
+    }
+    Write-Host "Installing Quadlets and reloading systemd on $TargetHost (requires sudo)..."
+    ssh -t -p $SshPort $TargetHost ($InstallSteps -join " && ")
+    if ($LASTEXITCODE -ne 0) { throw "Failed to install/reload rootful Quadlets on $TargetHost." }
 }
 
-Write-Host "Done. Start or restart services on the host with:"
-foreach ($file in $UnitFiles | Where-Object { $_.Extension -eq ".container" }) {
-    $svcName = [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
-    if ($PodmanMode -eq "rootless") {
-        Write-Host "  ssh -p $SshPort $TargetHost `"systemctl --user restart ${svcName}.service`""
-    } else {
-        Write-Host "  ssh -p $SshPort $TargetHost `"sudo systemctl restart ${svcName}.service`""
+if (-not $Restart -and $ContainerServices.Count -gt 0) {
+    Write-Host "Done. Restart services on the host with:"
+    foreach ($svcUnit in $ContainerServices) {
+        if ($PodmanMode -eq "rootless") {
+            Write-Host "  ssh -p $SshPort $TargetHost `"systemctl --user restart $svcUnit`""
+        } else {
+            Write-Host "  ssh -t -p $SshPort $TargetHost `"sudo systemctl restart $svcUnit`""
+        }
     }
 }

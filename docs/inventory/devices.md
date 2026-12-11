@@ -136,4 +136,3 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 2. **Unavailable devices observed (2026-12-11):** All 8 Tuya BR30 bulbs (`Porch A–C`, `Deck A–E`) and the VeSync `Master Humidifier` reported `unavailable` (likely powered off at wall switches / unplugged).
 3. **Unassigned Cast devices & duplicate names:** 12 Cast devices have no area assigned, and three different devices share the name `Living Room TV` (Samsung TV, onn streamer, Google TV Streamer).
 4. **Unused areas:** Default `Bedroom` area (unassigned floor) and `Kitchen` have 0 assigned devices; `Basement` / `Upstairs` floors don't exist yet even though streamers exist for those locations.
-5. **Container capabilities (optional):** Home Assistant logs note missing `NET_ADMIN` / `NET_RAW` capabilities for automatic Bluetooth adapter recovery (`habluetooth`) and DHCP discovery (`aiodhcpwatcher`). Can be evaluated in a separate Quadlet change branch.
