@@ -1,0 +1,65 @@
+#!/bin/sh
+# Smart Home Git pre-commit hook
+# Enforces branch-only commits (blocks direct commits on main) and scans staged files for secrets.
+set -eu
+
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo "")"
+GIT_DIR="$(git rev-parse --git-dir)"
+
+# 1. Block direct commits on main (allow completing a git merge when MERGE_HEAD exists)
+if [ "$BRANCH" = "main" ] && [ ! -f "$GIT_DIR/MERGE_HEAD" ] && [ "${ALLOW_MAIN_COMMIT:-0}" != "1" ]; then
+  echo "ERROR [change-control]: Direct commits to 'main' are blocked." >&2
+  echo "  Create a branch first:  git checkout -b feat/<topic>" >&2
+  echo "  (Merging an approved branch into main with 'git merge' is permitted.)" >&2
+  exit 1
+fi
+
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACM)"
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+# 2. Block forbidden secret files by name
+FORBIDDEN="$(printf '%s\n' "$STAGED_FILES" | grep -E '(^|/)(\.env(\..+)?|secrets\.yaml|mcp_config\.json|mcp_servers\.json|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519).*)$' | grep -vE '\.example(\.[^/]+)?$' || true)"
+if [ -n "$FORBIDDEN" ]; then
+  echo "ERROR [secrets-guard]: Refusing to commit sensitive file(s):" >&2
+  printf '  - %s\n' "$FORBIDDEN" >&2
+  exit 1
+fi
+
+# 3. Scan staged diff for accidental JWT tokens (e.g. Home Assistant tokens) or private keys
+ADDED_LINES="$(git diff --cached -U0 -- . ':(exclude).githooks/pre-commit' | grep '^+' | grep -v '^+++' || true)"
+if printf '%s\n' "$ADDED_LINES" | grep -qE 'eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,}'; then
+  echo "ERROR [secrets-guard]: Potential JWT / Home Assistant access token detected in staged diff!" >&2
+  echo "  Remove the token and keep credentials in .env or host-only files." >&2
+  exit 1
+fi
+
+if printf '%s\n' "$ADDED_LINES" | grep -qE -- '-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----'; then
+  echo "ERROR [secrets-guard]: Private key material detected in staged diff!" >&2
+  exit 1
+fi
+
+# 4. Validate JSON syntax on staged .json files if pwsh or python3 is available
+JSON_FILES="$(printf '%s\n' "$STAGED_FILES" | grep -E '\.json$' || true)"
+if [ -n "$JSON_FILES" ]; then
+  if command -v pwsh >/dev/null 2>&1; then
+    printf '%s\n' "$JSON_FILES" | while IFS= read -r jf; do
+      [ -f "$jf" ] || continue
+      if ! pwsh -NoProfile -NonInteractive -Command "Get-Content -LiteralPath '$jf' -Raw | ConvertFrom-Json | Out-Null" >/dev/null 2>&1; then
+        echo "ERROR [syntax-guard]: Invalid JSON in staged file: $jf" >&2
+        exit 1
+      fi
+    done
+  elif command -v python3 >/dev/null 2>&1; then
+    printf '%s\n' "$JSON_FILES" | while IFS= read -r jf; do
+      [ -f "$jf" ] || continue
+      if ! python3 -m json.tool "$jf" >/dev/null 2>&1; then
+        echo "ERROR [syntax-guard]: Invalid JSON in staged file: $jf" >&2
+        exit 1
+      fi
+    done
+  fi
+fi
+
+exit 0

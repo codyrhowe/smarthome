@@ -1,5 +1,10 @@
 {
   "name": "smart-home",
   "displayName": "Smart Home",
-  "description": "Smart Home workspace rules and MCP servers (Podman MCP, Home Assistant MCP) for ContainerHost01."
+  "description": "Smart Home workspace rules, gated change-control hooks, operational skills, and MCP servers (Podman MCP, Home Assistant MCP) for ContainerHost01.",
+  "suggestedPrompts": [
+    "Audit my running containers and Home Assistant health",
+    "Plan a new Home Assistant automation on a change branch",
+    "Rollback the latest Home Assistant or Quadlet change"
+  ]
 }
