@@ -33,8 +33,12 @@ Smart Home/
 3. **Verify Home Assistant Quadlet**: Compare [services/home-assistant/homeassistant.container](services/home-assistant/homeassistant.container) against `/etc/containers/systemd/homeassistant.container` on `ContainerHost01`, then follow [docs/runbooks/deployment.md](docs/runbooks/deployment.md).
 4. **Deploy new services & MCP servers**: Populate `.env` files for services you are ready to deploy, sync Quadlets with [host/scripts/deploy-quadlets.ps1](host/scripts/deploy-quadlets.ps1), and wire up your local MCP client using [mcp/client-config/mcp_servers.example.json](mcp/client-config/mcp_servers.example.json).
 
-## Conventions
+## Conventions & Change Control
 
-- **No secrets in Git**: Never commit `.env`, `secrets.yaml`, API tokens, or keys. Always keep sanitized `*.example` templates committed instead.
+- **No secrets in Git**: Never commit `.env`, `secrets.yaml`, `.agents/plugins/smart-home/mcp_config.json`, API tokens, or keys. Always keep sanitized `*.example` templates committed instead.
+- **Branch-only workflow**: Do not edit or commit directly on `main`. Work on a feature/change branch (`feat/<topic>`, `fix/<topic>`, `change/<topic>`), verify on `ContainerHost01`, then merge to `main` and tag known-good states (`prod/YYYY-MM-DD-NN`).
+- **Automated guardrails**:
+  - Antigravity `PreToolUse` hooks ([.agents/plugins/smart-home/hooks.json](.agents/plugins/smart-home/hooks.json)) block edits/commits on `main` and require explicit approval for deploys, merges, pushes, and mutating MCP calls.
+  - Local Git hook ([.githooks/pre-commit](.githooks/pre-commit)) blocks direct commits on `main` and scans staged diffs for secrets/invalid JSON. On a fresh clone, enable it once with `git config core.hooksPath .githooks`.
 - **Quadlet-first**: Container runtime definitions live as systemd Quadlets (`*.container`, `*.network`, `*.volume`) under `services/` or `mcp/`.
 - **Status tracking**: Keep the Service Inventory table above updated as planned services are deployed.
