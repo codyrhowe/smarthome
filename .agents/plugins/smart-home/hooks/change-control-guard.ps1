@@ -8,13 +8,12 @@ function Emit-Decision {
         [string]$Decision,
         [string]$Reason
     )
-    if ($Decision) {
-        $obj = @{ decision = $Decision }
-        if ($Reason) { $obj.reason = $Reason }
-        [Console]::Out.WriteLine(($obj | ConvertTo-Json -Compress))
-    } else {
-        [Console]::Out.WriteLine("{}")
+    if (-not $Decision) {
+        $Decision = "allow"
     }
+    $obj = @{ decision = $Decision }
+    if ($Reason) { $obj.reason = $Reason }
+    [Console]::Out.WriteLine(($obj | ConvertTo-Json -Compress))
     exit 0
 }
 
@@ -107,7 +106,7 @@ try {
         if ($isMain -and (Test-InWorkspace -TargetPath $targetPath -Roots $roots)) {
             Emit-Decision "deny" "Protected branch 'main': create a change branch (e.g. git checkout -b feat/<topic>) before editing workspace files."
         }
-        Emit-Decision "" ""
+        Emit-Decision "allow" ""
     }
 
     # 2. Shell command tool: deny commits/force-push on main; force_ask on deploys, merges, pushes, tags, remote mutations
@@ -143,7 +142,12 @@ try {
             Emit-Decision "force_ask" "Remote mutation on ContainerHost01 via SSH/SCP requires explicit approval."
         }
 
-        Emit-Decision "" ""
+        # Safe local read-only / branch / dry-run / pull commands
+        if ($cmd -match '(?i)^\s*(git\s+(status|diff|log|branch(\s+-[avd])?|show|rev-parse|checkout\s+-b|checkout\s+main|switch\s+-c|add|commit|config\s+--get)|Get-ChildItem|Get-Content|Test-Path|Select-String|where\.exe|\.\\host\\scripts\\pull-ha-config\.ps1|\.\\.*-DryRun\b)') {
+            Emit-Decision "allow" ""
+        }
+
+        Emit-Decision "ask" ""
     }
 
     # 3. MCP tool calls: allow read-only inspection; force_ask on any live smart-home_* mutation
@@ -157,12 +161,12 @@ try {
                 Emit-Decision "force_ask" "Live mutation on ContainerHost01 via MCP ($server / $mcpTool). Confirm Change Plan and rollback before proceeding."
             }
         }
-        Emit-Decision "" ""
+        Emit-Decision "allow" ""
     }
 
-    Emit-Decision "" ""
+    Emit-Decision "allow" ""
 }
 catch {
-    # Fail open only on unexpected parser errors so a broken hook never deadlocks unrelated tools
-    Emit-Decision "" ""
+    # Fall back to normal prompt on unexpected parser errors
+    Emit-Decision "ask" ""
 }
