@@ -1,0 +1,27 @@
+# Zigbee2MQTT Configuration Template
+# Deploy as /srv/containers/zigbee2mqtt/data/configuration.yaml on ContainerHost01
+
+version: 4
+homeassistant:
+  enabled: true
+permit_join: false
+
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883
+  user: replace-mqtt-user
+  password: replace-mqtt-password
+
+serial:
+  # For USB coordinator: /dev/zigbee-coordinator
+  # For PoE/network coordinator: tcp://192.168.1.xxx:6638
+  port: /dev/zigbee-coordinator
+  # adapter: zstack # or ember / deconz depending on hardware
+
+frontend:
+  enabled: true
+  port: 8080
+
+advanced:
+  log_level: info
+  network_key: GENERATE

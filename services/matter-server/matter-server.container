@@ -1,0 +1,25 @@
+[Unit]
+Description=Home Assistant Python Matter Server
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=matter-server
+Image=ghcr.io/home-assistant-libs/python-matter-server:stable
+AutoUpdate=registry
+
+# Host networking is required for Matter IPv6 & mDNS discovery
+Network=host
+
+Volume=/srv/containers/matter-server/data:/data:rw
+# Optional: Mount D-Bus for Bluetooth commissioning directly from the Debian host
+# Volume=/run/dbus:/run/dbus:ro
+
+Exec=--storage-path /data --paa-root-cert-dir /data/credentials
+
+[Service]
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

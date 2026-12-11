@@ -1,0 +1,14 @@
+# Example udev rules for persistent USB device symlinks on Debian
+# Copy to /etc/udev/rules.d/99-smart-home-usb.rules on the Debian host,
+# fill in your actual idVendor, idProduct, and serial (find with `udevadm info -a -n /dev/ttyUSB0`),
+# then reload:
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Example: Zigbee Coordinator (e.g. Sonoff Dongle-P / Dongle-E / SMLIGHT)
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="REPLACE_SERIAL", SYMLINK+="zigbee-coordinator", GROUP="dialout", MODE="0660"
+
+# Example: Z-Wave USB Stick (e.g. Zooz / Aeotec)
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="0658", ATTRS{idProduct}=="0200", ATTRS{serial}=="REPLACE_SERIAL", SYMLINK+="zwave-controller", GROUP="dialout", MODE="0660"
+
+# Example: OpenThread / Matter SkyConnect / ZBT-1
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="REPLACE_SERIAL", SYMLINK+="thread-radio", GROUP="dialout", MODE="0660"

@@ -1,0 +1,27 @@
+# Containerfile for manusa/podman-mcp-server
+# Builds a minimal Debian image containing the standalone Go binary.
+FROM docker.io/library/debian:bookworm-slim
+
+ARG TARGETARCH=amd64
+# Use "latest" or pin a specific release tag (e.g. "v0.0.51")
+ARG PODMAN_MCP_VERSION=latest
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && if [ "${PODMAN_MCP_VERSION}" = "latest" ]; then \
+         URL="https://github.com/manusa/podman-mcp-server/releases/latest/download/podman-mcp-server-linux-${TARGETARCH}"; \
+       else \
+         URL="https://github.com/manusa/podman-mcp-server/releases/download/${PODMAN_MCP_VERSION}/podman-mcp-server-linux-${TARGETARCH}"; \
+       fi \
+    && curl -fsSL -o /usr/local/bin/podman-mcp-server "${URL}" \
+    && chmod +x /usr/local/bin/podman-mcp-server \
+    && /usr/local/bin/podman-mcp-server --version
+
+ENV CONTAINER_HOST=unix:///run/podman/podman.sock
+
+EXPOSE 8087
+
+ENTRYPOINT ["/usr/local/bin/podman-mcp-server"]
+CMD ["--port", "8087", "--podman-impl", "api"]

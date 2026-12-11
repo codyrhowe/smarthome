@@ -1,0 +1,24 @@
+[Unit]
+Description=Eclipse Mosquitto MQTT Broker
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=mosquitto
+Image=docker.io/library/eclipse-mosquitto:2
+AutoUpdate=registry
+
+Network=smarthome.network
+PublishPort=1883:1883
+PublishPort=9001:9001
+
+Volume=/srv/containers/mosquitto/config:/mosquitto/config:ro
+Volume=/srv/containers/mosquitto/data:/mosquitto/data:rw
+Volume=/srv/containers/mosquitto/log:/mosquitto/log:rw
+
+[Service]
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+[Unit]
+Description=Zigbee2MQTT Bridge
+Wants=network-online.target mosquitto.service
+After=network-online.target mosquitto.service
+
+[Container]
+ContainerName=zigbee2mqtt
+Image=ghcr.io/koenkk/zigbee2mqtt:latest
+AutoUpdate=registry
+
+Network=smarthome.network
+PublishPort=8080:8080
+
+Volume=/srv/containers/zigbee2mqtt/data:/app/data:rw
+Volume=/run/udev:/run/udev:ro
+
+# Uncomment and adjust if using a USB Zigbee coordinator on the Debian host
+# AddDevice=/dev/zigbee-coordinator:/dev/zigbee-coordinator
+
+Environment=TZ=America/Denver
+# EnvironmentFile=/srv/containers/zigbee2mqtt/.env
+
+[Service]
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

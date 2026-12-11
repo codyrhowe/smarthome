@@ -1,0 +1,35 @@
+[Unit]
+Description=Podman MCP Server
+Documentation=https://github.com/manusa/podman-mcp-server
+Wants=network-online.target podman.socket
+After=network-online.target podman.socket
+
+[Container]
+ContainerName=podman-mcp
+Image=localhost/podman-mcp-server:latest
+
+Network=smarthome.network
+# Direct home LAN access (to restrict to one IP, use e.g. 192.168.1.xxx:8087:8087)
+PublishPort=8087:8087
+SecurityLabelDisable=true
+
+# Keep stdin open: manusa/podman-mcp-server v0.0.15 blocks on ServeStdio() even when --port is set,
+# so closing stdin causes it to exit 0 immediately.
+PodmanArgs=--interactive
+
+# Rootful Podman API socket on ContainerHost01
+Volume=/run/podman/podman.sock:/run/podman/podman.sock:rw
+
+Environment=CONTAINER_HOST=unix:///run/podman/podman.sock
+# Optional host-only overrides:
+# EnvironmentFile=/srv/containers/mcp/podman-mcp/.env
+
+# Expose Streamable HTTP at /mcp and SSE at /sse using the native Podman REST API
+Exec=--port 8087 --podman-impl api
+
+[Service]
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

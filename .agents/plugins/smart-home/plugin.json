@@ -1,0 +1,5 @@
+{
+  "name": "smart-home",
+  "displayName": "Smart Home",
+  "description": "Smart Home workspace rules and MCP servers (Podman MCP, Home Assistant MCP) for ContainerHost01."
+}

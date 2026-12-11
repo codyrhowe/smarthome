@@ -1,0 +1,31 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.container": "ini",
+			"*.network": "ini",
+			"*.volume": "ini",
+			"*.pod": "ini",
+			"*.kube": "ini",
+			"*.rules.example": "properties",
+			"*.env.example": "dotenv"
+		},
+		"files.eol": "\n",
+		"editor.insertSpaces": true,
+		"editor.tabSize": 2,
+		"yaml.customTags": [
+			"!include scalar",
+			"!include_dir_list scalar",
+			"!include_dir_named scalar",
+			"!include_dir_merge_list scalar",
+			"!include_dir_merge_named scalar",
+			"!secret scalar",
+			"!env_var scalar",
+			"!input scalar"
+		]
+	}
+}

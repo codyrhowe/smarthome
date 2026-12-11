@@ -1,0 +1,5 @@
+[Unit]
+Description=Home Assistant MCP persistent data volume
+
+[Volume]
+VolumeName=ha-mcp-data

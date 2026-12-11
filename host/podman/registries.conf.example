@@ -1,0 +1,4 @@
+# Example Podman registries.conf
+# Deploy to ~/.config/containers/registries.conf (rootless) or /etc/containers/registries.conf (rootful)
+
+unqualified-search-registries = ["ghcr.io", "docker.io", "quay.io"]

@@ -1,0 +1,14 @@
+# Example Podman containers.conf
+# Deploy to ~/.config/containers/containers.conf (rootless) or /etc/containers/containers.conf (rootful)
+
+[containers]
+# Use local timezone in containers unless overridden
+tz = "local"
+# Prefer journald logging so `journalctl` captures all container stdout/stderr cleanly
+log_driver = "journald"
+
+[engine]
+# Default network backend (netavark is standard on Podman 4+/5+)
+network_backend = "netavark"
+# Events logger
+events_logger = "journald"

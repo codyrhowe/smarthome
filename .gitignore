@@ -1,0 +1,61 @@
+# Environment & secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/README.md
+!secrets/.gitkeep
+**/secrets.yaml
+!**/secrets.yaml.example
+mcp/client-config/mcp_servers.json
+!mcp/client-config/mcp_servers.example.json
+.agents/plugins/smart-home/mcp_config.json
+!.agents/plugins/smart-home/mcp_config.example.json
+
+# Private keys & certificates
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Home Assistant runtime state, databases & caches
+home-assistant/.storage/
+home-assistant/.cloud/
+home-assistant/deps/
+home-assistant/tts/
+home-assistant/home-assistant_v2.db*
+home-assistant/home-assistant.log*
+home-assistant/.HA_VERSION
+home-assistant/.uuid
+home-assistant/OZW_Log.txt
+home-assistant/zigbee.db*
+
+# Companion service runtime data
+services/**/data/
+services/**/state/
+services/**/logs/
+services/zigbee2mqtt/config/configuration.yaml
+services/zigbee2mqtt/config/database.db*
+services/zigbee2mqtt/config/coordinator_backup.json
+services/mosquitto/data/
+services/mosquitto/log/
+services/esphome/devices/.esphome/
+
+# Backups & archives
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bak
+backups/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~

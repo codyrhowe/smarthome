@@ -1,0 +1,24 @@
+[Unit]
+Description=ESPHome Dashboard
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=esphome
+Image=ghcr.io/esphome/esphome:stable
+AutoUpdate=registry
+
+# Host networking allows mDNS device status discovery on the LAN
+Network=host
+
+Volume=/srv/containers/esphome/config:/config:rw
+Volume=/etc/localtime:/etc/localtime:ro
+
+Environment=TZ=America/Denver
+
+[Service]
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

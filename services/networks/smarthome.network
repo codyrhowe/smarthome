@@ -1,0 +1,8 @@
+[Unit]
+Description=Shared Smart Home Podman Network
+
+[Network]
+NetworkName=smarthome
+Driver=bridge
+# Enable IPv6 if needed on your LAN
+# IPv6=true

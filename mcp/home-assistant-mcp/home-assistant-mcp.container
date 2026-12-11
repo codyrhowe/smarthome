@@ -1,0 +1,30 @@
+[Unit]
+Description=Home Assistant MCP Server (homeassistant-ai/ha-mcp)
+Documentation=https://github.com/homeassistant-ai/ha-mcp
+Wants=network-online.target homeassistant.service
+After=network-online.target homeassistant.service
+
+[Container]
+ContainerName=home-assistant-mcp
+Image=ghcr.io/homeassistant-ai/ha-mcp:latest
+AutoUpdate=registry
+
+Network=smarthome.network
+# Direct home LAN access (to restrict to one IP, use e.g. 192.168.1.xxx:8086:8086)
+PublishPort=8086:8086
+
+# Named volume preserves mcpuser ownership for /home/mcpuser/.ha-mcp
+Volume=ha-mcp-data.volume:/home/mcpuser/.ha-mcp
+
+# Host-only env file (mode 0600) with HOMEASSISTANT_URL, HOMEASSISTANT_TOKEN, MCP_SECRET_PATH
+EnvironmentFile=/srv/containers/mcp/home-assistant-mcp/.env
+
+# Run in Streamable HTTP server mode on port 8086
+Exec=ha-mcp-web
+
+[Service]
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

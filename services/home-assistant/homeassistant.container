@@ -1,0 +1,20 @@
+[Unit]
+Description=Home Assistant Container
+After=network-online.target bluetooth.service
+
+[Container]
+Image=ghcr.io/home-assistant/home-assistant:stable
+ContainerName=homeassistant
+Network=host
+Volume=/srv/containers/homeassistant/config:/config:Z
+Volume=/run/dbus:/run/dbus:ro
+SecurityLabelDisable=true
+Environment=TZ=America/Denver
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

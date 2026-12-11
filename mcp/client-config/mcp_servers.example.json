@@ -1,0 +1,13 @@
+{
+  "_comment": "Sanitized template. Copy relevant entries to your local MCP client config and replace placeholders.",
+  "mcpServers": {
+    "podman": {
+      "_comment": "Containerized manusa/podman-mcp-server running on ContainerHost01 over home LAN (Streamable HTTP; use /sse for older clients)",
+      "url": "http://192.168.1.xxx:8087/mcp"
+    },
+    "home-assistant": {
+      "_comment": "Containerized homeassistant-ai/ha-mcp (ha-mcp-web) running on ContainerHost01 over home LAN (replace /mcp if using custom MCP_SECRET_PATH)",
+      "url": "http://192.168.1.xxx:8086/mcp"
+    }
+  }
+}
