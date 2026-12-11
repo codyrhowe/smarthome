@@ -107,8 +107,8 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 | Device Name | Manufacturer | Model | Notes |
 | --- | --- | --- | --- |
-| Pixel 11 Pro | Google | Pixel 11 Pro | Active phone |
-| Pixel 9 | Google | Pixel 9 | Referenced in current `automations.yaml` notifications |
+| Pixel 11 Pro | Google | Pixel 11 Pro | Active phone (receives Master Bedroom automation notifications) |
+| Pixel 9 | Google | Pixel 9 | Companion app |
 | Cody’s iPad | Apple | `iPad5,3` | Companion app |
 | Lenovo Tablet | Lenovo | `Lenovo TB125FU` | Companion app |
 
@@ -132,7 +132,6 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 ## Inventory Audit Notes & Cleanup Candidates
 
-1. **Notification target update:** Both Master Bedroom automations still send alerts to `notify.mobile_app_pixel_9` instead of `notify.mobile_app_pixel_11_pro` (or a notification group).
-2. **Unavailable devices observed (2026-12-11):** All 8 Tuya BR30 bulbs (`Porch A–C`, `Deck A–E`) and the VeSync `Master Humidifier` reported `unavailable` (likely powered off at wall switches / unplugged).
-3. **Unassigned Cast devices & duplicate names:** 12 Cast devices have no area assigned, and three different devices share the name `Living Room TV` (Samsung TV, onn streamer, Google TV Streamer).
-4. **Unused areas:** Default `Bedroom` area (unassigned floor) and `Kitchen` have 0 assigned devices; `Basement` / `Upstairs` floors don't exist yet even though streamers exist for those locations.
+1. **Unavailable devices observed (2026-12-11):** All 8 Tuya BR30 bulbs (`Porch A–C`, `Deck A–E`) and the VeSync `Master Humidifier` reported `unavailable` (likely powered off at wall switches / unplugged).
+2. **Unassigned Cast devices & duplicate names:** 12 Cast devices have no area assigned, and three different devices share the name `Living Room TV` (Samsung TV, onn streamer, Google TV Streamer).
+3. **Unused areas:** Default `Bedroom` area (unassigned floor) and `Kitchen` have 0 assigned devices; `Basement` / `Upstairs` floors don't exist yet even though streamers exist for those locations.
