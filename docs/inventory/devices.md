@@ -1,7 +1,7 @@
 # Hardware & Smart Home Device Inventory
 
-Live inventory captured from `ContainerHost01` and Home Assistant (`2026.11.2`) via `smart-home_home-assistant` MCP.
-*(Last synced: 2026-12-11 — 2 floors, 11 areas, 26 active integrations, 47 devices, 125 entities.)*
+Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) via `smart-home_home-assistant` MCP.
+*(Last synced: 2026-12-11 — 2 floors, 11 areas, 26 active integrations, 47 devices, 126 entities.)*
 
 ---
 
@@ -12,7 +12,7 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.11.2`) 
 - **Podman Mode:** `rootful` (`/etc/containers/systemd`, `crun`, `journald`, AppArmor `containers-default-0.62.2`)
 - **Storage / Data Path:** `/srv/containers`
 - **Running Containers:**
-  - `homeassistant.service` — `ghcr.io/home-assistant/home-assistant:stable` (`2026.11.2`, config at `/srv/containers/homeassistant/config`, `Network=host`)
+  - `homeassistant.service` — `ghcr.io/home-assistant/home-assistant:stable` (`2026.12.2`, config at `/srv/containers/homeassistant/config`, `Network=host`)
   - `podman-mcp.service` — `localhost/podman-mcp-server:latest` (`v0.0.15`, `:8087/mcp`)
   - `home-assistant-mcp.service` — `ghcr.io/homeassistant-ai/ha-mcp:latest` (`v9.5.0`, `:8086/mcp`)
 
@@ -136,4 +136,4 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.11.2`) 
 2. **Unavailable devices observed (2026-12-11):** All 8 Tuya BR30 bulbs (`Porch A–C`, `Deck A–E`) and the VeSync `Master Humidifier` reported `unavailable` (likely powered off at wall switches / unplugged).
 3. **Unassigned Cast devices & duplicate names:** 12 Cast devices have no area assigned, and three different devices share the name `Living Room TV` (Samsung TV, onn streamer, Google TV Streamer).
 4. **Unused areas:** Default `Bedroom` area (unassigned floor) and `Kitchen` have 0 assigned devices; `Basement` / `Upstairs` floors don't exist yet even though streamers exist for those locations.
-5. **Home Assistant Core update:** Running `2026.11.2`; `ha-mcp 9.5.0` recommends updating to `2026.12.1+` (`sudo podman auto-update` on `ContainerHost01`).
+5. **Container capabilities (optional):** Home Assistant logs note missing `NET_ADMIN` / `NET_RAW` capabilities for automatic Bluetooth adapter recovery (`habluetooth`) and DHCP discovery (`aiodhcpwatcher`). Can be evaluated in a separate Quadlet change branch.
