@@ -43,7 +43,7 @@
           entity_id: climate.master_thermostat
         data:
           temperature: 66
-      - action: notify.mobile_app_pixel_9
+      - action: notify.mobile_app_pixel_11_pro
         metadata: {}
         data:
           message: Heat Master Bedroom Started
@@ -57,7 +57,7 @@
         target:
           entity_id: climate.master_thermostat
         data: {}
-      - action: notify.mobile_app_pixel_9
+      - action: notify.mobile_app_pixel_11_pro
         metadata: {}
         data:
           message: Heat Master Bedroom Stopped
@@ -105,7 +105,7 @@
           mode: sleep
         target:
           device_id: a1f2e0a45b47fd401027c46aec610d57
-      - action: notify.mobile_app_pixel_9
+      - action: notify.mobile_app_pixel_11_pro
         metadata: {}
         data:
           message: Humidify Master Bedroom Started
@@ -118,7 +118,7 @@
         device_id: a1f2e0a45b47fd401027c46aec610d57
         entity_id: 3f79ee6665b22b532b5a6eb046d268dc
         domain: humidifier
-      - action: notify.mobile_app_pixel_9
+      - action: notify.mobile_app_pixel_11_pro
         metadata: {}
         data:
           message: Humidify Master Bedroom Stopped
