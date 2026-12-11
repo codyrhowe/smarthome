@@ -11,7 +11,7 @@
 - **Image:** `ghcr.io/home-assistant/home-assistant:stable` (`AutoUpdate=registry`)
 - **Network:** `host`
 - **Volumes:** `/srv/containers/homeassistant/config:/config:Z` and `/run/dbus:/run/dbus:ro`
-- **Security:** `SecurityLabelDisable=true`
+- **Security / Capabilities:** `SecurityLabelDisable=true`, `AddCapability=NET_ADMIN`, `AddCapability=NET_RAW` (required for `habluetooth` automatic adapter recovery and `aiodhcpwatcher` DHCP discovery)
 - **Timezone:** `TZ=America/Denver`
 - **Restart / Timeout:** `Restart=always`, `TimeoutStartSec=900`
 

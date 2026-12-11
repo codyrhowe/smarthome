@@ -9,6 +9,8 @@ Network=host
 Volume=/srv/containers/homeassistant/config:/config:Z
 Volume=/run/dbus:/run/dbus:ro
 SecurityLabelDisable=true
+AddCapability=NET_ADMIN
+AddCapability=NET_RAW
 Environment=TZ=America/Denver
 AutoUpdate=registry
 
