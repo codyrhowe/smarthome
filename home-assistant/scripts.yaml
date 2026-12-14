@@ -1,0 +1,27 @@
+notify_cody:
+  alias: Notify Cody
+  description: Centralized notification wrapper for Cody's primary phone (Pixel 11
+    Pro). Update target here when upgrading devices.
+  icon: mdi:cellphone-message
+  mode: parallel
+  max: 10
+  fields:
+    message:
+      name: Message
+      description: Notification body text
+      required: true
+      selector:
+        text:
+          multiline: true
+    title:
+      name: Title
+      description: Optional notification title
+      required: false
+      default: Smart Home
+      selector:
+        text: {}
+  sequence:
+  - action: notify.mobile_app_pixel_11_pro
+    data:
+      message: '{{ message }}'
+      title: '{{ title | default(''Smart Home'', true) }}'

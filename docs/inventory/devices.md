@@ -1,7 +1,7 @@
 # Hardware & Smart Home Device Inventory
 
 Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) via `smart-home_home-assistant` MCP.
-*(Last synced: 2026-12-11 — 2 floors, 11 areas, 25 active integrations, 47 devices, 127 entities.)*
+*(Last synced: 2026-12-14 — 4 floors, 12 areas, 30 active integrations/helpers, 49 devices, 128 entities, 4 labels.)*
 
 ---
 
@@ -22,7 +22,7 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 | Protocol / Role | Hardware | Model / Interface | Area | Integration |
 | --- | --- | --- | --- | --- |
-| **Lutron Clear Connect** | Lutron Smart Bridge Pro 2 | `L-BDGPRO2-WH` | Unassigned | `lutron_caseta` |
+| **Lutron Clear Connect** | Lutron Smart Bridge Pro 2 | `L-BDGPRO2-WH` | Office | `lutron_caseta` |
 | **Bluetooth (BLE)** | Broadcom USB Bluetooth Adapter (`hci0`) | `BCM20702A0` (`0a5c:21e8`, via `/run/dbus:ro`) | Office | `bluetooth` |
 | **Blink Sync Module** | Blink Sync Module (`blink Morgan House`) | Blink Hub | Master Bedroom | `blink` |
 | **Thread** | Border Router(s) discovered via Zeroconf | Google Nest Hub / Google TV Streamers | — | `thread` |
@@ -32,19 +32,20 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 ## Floors & Areas
 
-| Floor | Area Name | Area ID | Assigned Devices |
-| --- | --- | --- | --- |
-| **Main Floor** (`main_floor`, Level 1) | Master Bedroom | `master_bedroom` | 7 |
-| **Main Floor** | Living Room | `living_room` | 3 |
-| **Main Floor** | Front Entry | `entry` | 4 |
-| **Main Floor** | Hallway | `hallway` | 1 |
-| **Main Floor** | Garage | `garage` | 1 |
-| **Main Floor** | Office | `office` | 2 |
-| **Main Floor** | Kitchen | `kitchen` | 0 |
-| **Exterior** (`exterior`) | Back Deck | `back_deck` | 6 |
-| **Exterior** | Driveway | `driveway` | 1 |
-| **Exterior** | Front Eaves | `front_eaves` | 1 |
-| *Unassigned Floor* | Bedroom | `bedroom` | 0 |
+| Floor | Area Name | Area ID | Climate Sensors | Assigned Entities |
+| --- | --- | --- | --- | --- |
+| **Upstairs** (`upstairs`, Level 2) | Upstairs | `upstairs` | — | 4 |
+| **Main Floor** (`main_floor`, Level 1) | Master Bedroom | `master_bedroom` | Govee Temp & Humidity | 30 |
+| **Main Floor** | Living Room | `living_room` | — | 3 |
+| **Main Floor** | Front Entry | `entry` | — | 7 |
+| **Main Floor** | Hallway | `hallway` | Nest Temp & Humidity | 4 |
+| **Main Floor** | Garage | `garage` | — | 6 |
+| **Main Floor** | Office | `office` | — | 3 |
+| **Main Floor** | Kitchen | `kitchen` | — | 0 |
+| **Basement** (`basement`, Level -1) | Basement Family Room | `basement_family_room` | — | 1 |
+| **Exterior** (`exterior`) | Back Deck | `back_deck` | — | 12 |
+| **Exterior** | Driveway | `driveway` | — | 6 |
+| **Exterior** | Front Eaves | `front_eaves` | — | 1 |
 
 ---
 
@@ -57,21 +58,29 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 | **Master Bedroom** | Master Bedroom Main Lights | Lutron | `PD-6WCL-XX` (WallDimmer) | `lutron_caseta` | Via Smart Bridge |
 | **Master Bedroom** | Master Bedroom Pico | Lutron | `PJ2-3BRL-GXX-X01` (3-Button Raise/Lower) | `lutron_caseta` | Via Smart Bridge |
 | **Master Bedroom** | Master Fireplace | TP-Link | `HS103` | `tplink` | Smart plug powering heater/fireplace; backs `Master Thermostat` (hardened cycle/keep-alive limits) |
+| **Master Bedroom** | Master Christmas Tree | TP-Link | `HS103` | `tplink` | Seasonal smart plug (`Seasonal` label; member of `switch.christmas_decor`) |
 | **Master Bedroom** | Master Humidifier | VeSync | `LUH-O451S-WUS` (OasisMist 4.5L) | `vesync` | Controlled directly via native `humidifier.master_humidifier` & automation |
-| **Master Bedroom** | Master Bedroom Thermometer | Govee | `GV5179` (`5179 6915`) | `govee_ble` | Local BLE sensor via `hci0` (RSSI diagnostic sensor enabled) |
+| **Master Bedroom** | Master Bedroom Thermometer | Govee | `GV5179` (`5179 6915`) | `govee_ble` | Local BLE sensor via `hci0` (RSSI diagnostic sensor enabled; bound to `master_bedroom` area) |
 | **Master Bedroom** | Master Bedroom display | Google Inc. | Google Nest Hub | `cast` | Smart display / media player |
 | **Master Bedroom** | blink Morgan House | Blink | Sync Module / Alarm Panel | `blink` | Alarm control panel |
 | **Living Room** | Living Room TV | Samsung | 7 Series 65" (`UN65RU7100FXZA`) | `samsungtv` | TV & remote entity |
-| **Living Room** | Living Room Chromecast | Google Inc. | Chromecast HD | `cast` | Media player |
 | **Living Room** | Living Room Speaker | Google Inc. | Google Home Mini | `cast` | Smart speaker |
 | **Front Entry** | Front Door | Google Nest | Nest Doorbell | `nest` | Camera, chime & motion events |
-| **Front Entry** | Porch A | Tuya | Smart BR30 RGBCW NA | `tuya` | Smart bulb |
-| **Front Entry** | Porch B | Tuya | Smart BR30 RGBCW NA | `tuya` | Smart bulb |
-| **Front Entry** | Porch C | Tuya | Smart BR30 RGBCW NA | `tuya` | Smart bulb |
-| **Hallway** | Hallway | Google Nest | Nest Thermostat | `nest` | Main HVAC climate control |
+| **Front Entry** | Porch A–C | Tuya | Smart BR30 RGBCW NA (×3) | `tuya` | Grouped under `light.front_porch` (`Exterior Lighting` label) |
+| **Hallway** | Hallway | Google Nest | Nest Thermostat | `nest` | Main HVAC climate control; temp & humidity bound to `hallway` area |
 | **Garage** | Garage Side Door | Blink | Blink Camera | `blink` | Camera, motion & battery sensors |
+| **Office** | Smart Bridge (`Smart Bridge 2`) | Lutron | `L-BDGPRO2-WH` | `lutron_caseta` | Lutron Clear Connect hub |
+| **Office** | Google Streamer Office | Google Inc. | Chromecast HD | `cast` | Media player |
 | **Office** | Office Speaker | Google Inc. | Google Home Mini | `cast` | Smart speaker |
 | **Office** | `hci0` Bluetooth Adapter | Broadcom Corp | `BCM20702A0` (`0a5c:21e8`) | `bluetooth` | Host USB Bluetooth radio |
+
+### Upstairs & Basement
+
+| Area | Device Name | Manufacturer | Model | Integration | Notes |
+| --- | --- | --- | --- | --- | --- |
+| **Upstairs** | Google Streamer Upstairs | Google | Google TV Streamer | `cast` | Media player |
+| **Upstairs** | Upstairs Christmas Tree | TP-Link | `HS103` | `tplink` | Seasonal smart plug (`Seasonal` label; member of `switch.christmas_decor`) |
+| **Basement Family Room** | Basement Google Streamer | Google | Google TV Streamer | `cast` | Media player |
 
 ### Exterior
 
@@ -90,18 +99,7 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 | Device Name | Manufacturer | Model | Integration | Notes |
 | --- | --- | --- | --- | --- |
-| Living Room TV *(onn)* | onn | onn. Full HD Streaming Device | `cast` | Candidate to assign to Living Room or rename |
-| Living Room TV *(Streamer)* | Google | Google TV Streamer | `cast` | Duplicate friendly name with Samsung TV & onn |
-| Garage TV | onn | onn. Streaming Device 4K Pro | `cast` | Candidate to assign to Garage |
-| Google Streamer Office | Google Inc. | Chromecast HD | `cast` | Candidate to assign to Office |
-| Google Streamer Upstairs | Google | Google TV Streamer | `cast` | Needs floor/area assignment |
-| Basement Google Streamer | Google | Google TV Streamer | `cast` | Needs floor/area assignment |
-| 43" Crystal UHD | Samsung (`U8000F_X22`) | 43" Crystal UHD | `cast` | Samsung TV integration ignored; Cast active |
-| Chromecast7022 | Google Inc. | Chromecast HD | `cast` | Needs room name/area |
-| GoogleTV1951 | Google | Google TV Streamer | `cast` | Needs room name/area |
-| GoogleTV6078 | Google | Google TV Streamer | `cast` | Needs room name/area |
-| GoogleTV7364 | Google | Google TV Streamer | `cast` | Needs room name/area |
-| GoogleTV7545 | Google | Google TV Streamer | `cast` | Needs room name/area |
+| 43" Crystal UHD | Samsung (`U8000F_X22`) | 43" Crystal UHD | `cast` | Samsung TV integration ignored; Cast kept (seen active recently) |
 
 ### Mobile Companion Devices (`mobile_app`)
 
@@ -116,12 +114,19 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 ## Active Integrations, Helpers & Automations
 
-### Integrations (25 Loaded, 3 Ignored)
-- **Device / Hub Integrations:** `lutron_caseta`, `tplink`, `tuya`, `nest` (*Morgan House*), `blink`, `vesync`, `govee_ble`, `samsungtv`, `cast`, `bluetooth`, `thread`, `mobile_app` (×4).
+### Integrations, Helpers & Labels (30 Loaded, 6 Ignored)
+- **Device / Hub Integrations:** `lutron_caseta`, `tplink` (×3), `tuya`, `nest` (*Morgan House*), `blink`, `vesync`, `govee_ble`, `samsungtv`, `cast`, `bluetooth`, `thread`, `mobile_app` (×4).
 - **Virtual Helpers (UI Config Entries):**
   - `generic_thermostat` — **Master Thermostat** (`climate.master_thermostat`; `min_cycle_duration: 5m`, `max_cycle_duration: 45m`, `cycle_cooldown: 10m`, `keep_alive: 5m`)
+  - `group` (`light`) — **Front Porch** (`light.front_porch` → `Porch A–C`)
+  - `group` (`light`) — **Back Deck** (`light.back_deck` → `Deck A–E`)
+  - `group` (`switch`) — **Christmas Decor** (`switch.christmas_decor` → `Eaves Plugs`, `Upstairs Christmas Tree`, `Master Christmas Tree`)
+- **Labels (4):** `Seasonal`, `Exterior Lighting`, `Critical`, `Battery Monitored`.
 - **Core / Built-in Services:** `sun`, `go2rtc`, `backup`, `shopping_list`, `met` (Weather), `radio_browser`, `google_translate`, `marketplace`, `analytics`.
-- **Ignored Entries (`not_loaded`):** Old Raspberry Pi Bluetooth (`hci1`), `Nathan’s HomePod (HomePod Mini)` (`apple_tv`), `43" Crystal UHD` (`samsungtv`).
+- **Ignored Entries (`not_loaded`):** Old Raspberry Pi Bluetooth (`hci1`), `Nathan’s HomePod (HomePod Mini)` (`apple_tv`), `43" Crystal UHD` (`samsungtv`), `Smart Bridge Pro 2` (`homekit_controller`), `Bose LS Ultra Speaker` (`dlna_dmr`), `Bedroom` (`dlna_dmr`).
+
+### Scripts (1 in `home-assistant/scripts.yaml`)
+- **Notify Cody** (`script.notify_cody`) — Centralized notification wrapper targeting `notify.mobile_app_pixel_11_pro` (`mode: parallel`).
 
 ### Automations (3 in `home-assistant/automations.yaml`)
 - **Heat Master Bedroom** — Nightly schedule (`20:30` turn on `climate.master_thermostat` @ 66°F, `23:00` turn off), currently `off`.
@@ -130,8 +135,8 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 ---
 
-## Inventory Audit Notes & Cleanup Candidates
+## Inventory Audit Notes & Remaining Follow-Ups
 
-1. **Unavailable devices observed (2026-12-11):** All 8 Tuya BR30 bulbs (`Porch A–C`, `Deck A–E`) and the VeSync `Master Humidifier` reported `unavailable` (likely powered off at wall switches / unplugged).
-2. **Unassigned Cast devices & duplicate names:** 12 Cast devices have no area assigned, and three different devices share the name `Living Room TV` (Samsung TV, onn streamer, Google TV Streamer).
-3. **Unused areas:** Default `Bedroom` area (unassigned floor) and `Kitchen` have 0 assigned devices; `Basement` / `Upstairs` floors don't exist yet even though streamers exist for those locations.
+1. **Unavailable devices observed:** All 8 Tuya BR30 bulbs (`Porch A–C`, `Deck A–E`) and the VeSync `Master Humidifier` currently report `unavailable` (powered off at wall switches / unplugged).
+2. **Pending interactive HA UI discovery flows:** `synology_dsm` (`NAS-02` `.113`, `NAS-Media` `.126`), `androidtv_remote` (3 Google Streamers), `xbox`, `matter`, and `motionblinds_ble` (`Motionblind D90A`).
+3. **Completed hygiene (2026-12-14):** Purged 9 stale Cast ghost entities (`0` dead entities remaining), added `Upstairs`/`Basement` floors and areas, deleted unused `Bedroom` area, bound area climate sensors, and added foundational groups, labels, and `script.notify_cody`.
