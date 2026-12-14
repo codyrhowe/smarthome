@@ -1,7 +1,7 @@
 # Hardware & Smart Home Device Inventory
 
 Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) via `smart-home_home-assistant` MCP.
-*(Last synced: 2026-12-11 — 2 floors, 11 areas, 26 active integrations, 47 devices, 126 entities.)*
+*(Last synced: 2026-12-11 — 2 floors, 11 areas, 25 active integrations, 47 devices, 127 entities.)*
 
 ---
 
@@ -56,9 +56,9 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 | --- | --- | --- | --- | --- | --- |
 | **Master Bedroom** | Master Bedroom Main Lights | Lutron | `PD-6WCL-XX` (WallDimmer) | `lutron_caseta` | Via Smart Bridge |
 | **Master Bedroom** | Master Bedroom Pico | Lutron | `PJ2-3BRL-GXX-X01` (3-Button Raise/Lower) | `lutron_caseta` | Via Smart Bridge |
-| **Master Bedroom** | Master Fireplace | TP-Link | `HS103` | `tplink` | Smart plug powering heater/fireplace; backs `Master Thermostat` |
-| **Master Bedroom** | Master Humidifier | VeSync | `LUH-O451S-WUS` (OasisMist 4.5L) | `vesync` | Backs `Master Hygrostat` & automation |
-| **Master Bedroom** | Master Bedroom Thermometer | Govee | `GV5179` (`5179 6915`) | `govee_ble` | Local BLE sensor via `hci0` |
+| **Master Bedroom** | Master Fireplace | TP-Link | `HS103` | `tplink` | Smart plug powering heater/fireplace; backs `Master Thermostat` (hardened cycle/keep-alive limits) |
+| **Master Bedroom** | Master Humidifier | VeSync | `LUH-O451S-WUS` (OasisMist 4.5L) | `vesync` | Controlled directly via native `humidifier.master_humidifier` & automation |
+| **Master Bedroom** | Master Bedroom Thermometer | Govee | `GV5179` (`5179 6915`) | `govee_ble` | Local BLE sensor via `hci0` (RSSI diagnostic sensor enabled) |
 | **Master Bedroom** | Master Bedroom display | Google Inc. | Google Nest Hub | `cast` | Smart display / media player |
 | **Master Bedroom** | blink Morgan House | Blink | Sync Module / Alarm Panel | `blink` | Alarm control panel |
 | **Living Room** | Living Room TV | Samsung | 7 Series 65" (`UN65RU7100FXZA`) | `samsungtv` | TV & remote entity |
@@ -116,17 +116,17 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 ## Active Integrations, Helpers & Automations
 
-### Integrations (26 Loaded, 3 Ignored)
+### Integrations (25 Loaded, 3 Ignored)
 - **Device / Hub Integrations:** `lutron_caseta`, `tplink`, `tuya`, `nest` (*Morgan House*), `blink`, `vesync`, `govee_ble`, `samsungtv`, `cast`, `bluetooth`, `thread`, `mobile_app` (×4).
 - **Virtual Helpers (UI Config Entries):**
-  - `generic_thermostat` — **Master Thermostat** (`climate.master_thermostat`)
-  - `generic_hygrostat` — **Master Hygrostat** (`humidifier.master_hygrostat`)
+  - `generic_thermostat` — **Master Thermostat** (`climate.master_thermostat`; `min_cycle_duration: 5m`, `max_cycle_duration: 45m`, `cycle_cooldown: 10m`, `keep_alive: 5m`)
 - **Core / Built-in Services:** `sun`, `go2rtc`, `backup`, `shopping_list`, `met` (Weather), `radio_browser`, `google_translate`, `marketplace`, `analytics`.
 - **Ignored Entries (`not_loaded`):** Old Raspberry Pi Bluetooth (`hci1`), `Nathan’s HomePod (HomePod Mini)` (`apple_tv`), `43" Crystal UHD` (`samsungtv`).
 
-### Automations (2 in `home-assistant/automations.yaml`)
+### Automations (3 in `home-assistant/automations.yaml`)
 - **Heat Master Bedroom** — Nightly schedule (`20:30` turn on `climate.master_thermostat` @ 66°F, `23:00` turn off), currently `off`.
 - **Humidify Master Bedroom** — Nightly schedule (`21:00` turn on `Master Humidifier` in `sleep` mode, `07:30` turn off), currently `off`.
+- **Master Fireplace BLE-Dropout Failsafe** — Safety shutoff (`on`): if `sensor.master_bedroom_thermometer_temperature` is `unavailable`/`unknown` for 10 min while heating, turns off `climate.master_thermostat` + `switch.master_fireplace` and alerts `Pixel 11 Pro`.
 
 ---
 
