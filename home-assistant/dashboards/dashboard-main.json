@@ -1,0 +1,864 @@
+{
+  "views": [
+    {
+      "title": "Home",
+      "path": "home",
+      "icon": "mdi:home",
+      "type": "sections",
+      "max_columns": 3,
+      "badges": [
+        {
+          "type": "entity",
+          "entity": "person.cody_howe",
+          "show_entity_picture": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "weather.forecast_home",
+          "show_name": false,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "alarm_control_panel.blink_morgan_house",
+          "name": "Blink",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.master_bedroom_thermometer_temperature",
+          "name": "Master Temp",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.master_bedroom_thermometer_humidity",
+          "name": "Master Humidity",
+          "show_name": true,
+          "show_state": true
+        }
+      ],
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Quick Controls",
+              "heading_style": "title",
+              "icon": "mdi:lightning-bolt"
+            },
+            {
+              "type": "tile",
+              "entity": "light.master_bedroom_main_lights",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.christmas_decor",
+              "name": "Christmas Decor",
+              "icon": "mdi:pine-tree",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.master_fireplace",
+              "name": "Master Fireplace",
+              "icon": "mdi:fireplace",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "light.front_porch",
+              "name": "Front Porch",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "light.back_deck",
+              "name": "Back Deck",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.christmas_lights",
+              "name": "Front Eaves",
+              "icon": "mdi:string-lights",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "alarm_control_panel.blink_morgan_house",
+              "name": "Blink Alarm",
+              "features": [
+                {
+                  "type": "alarm-modes"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Climate",
+              "heading_style": "title",
+              "icon": "mdi:home-thermometer",
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/dashboard-main/master-bedroom"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "climate.hallway",
+              "name": "Hallway Thermostat",
+              "features": [
+                {
+                  "type": "target-temperature"
+                },
+                {
+                  "type": "climate-hvac-modes"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "climate.master_thermostat",
+              "name": "Master Thermostat",
+              "features": [
+                {
+                  "type": "target-temperature"
+                },
+                {
+                  "type": "climate-hvac-modes"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "humidifier.master_humidifier",
+              "name": "Master Humidifier",
+              "features": [
+                {
+                  "type": "humidifier-toggle"
+                },
+                {
+                  "type": "target-humidity"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Front Door & Weather",
+              "heading_style": "title",
+              "icon": "mdi:doorbell-video",
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/dashboard-main/security"
+              }
+            },
+            {
+              "type": "picture-entity",
+              "entity": "camera.front_door",
+              "name": "Front Door",
+              "camera_view": "live",
+              "show_name": true,
+              "show_state": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": 4
+              }
+            },
+            {
+              "type": "weather-forecast",
+              "entity": "weather.forecast_home",
+              "forecast_type": "daily",
+              "show_forecast": true,
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Master Bedroom",
+      "path": "master-bedroom",
+      "icon": "mdi:bed",
+      "type": "sections",
+      "max_columns": 3,
+      "badges": [
+        {
+          "type": "entity",
+          "entity": "sensor.master_bedroom_thermometer_temperature",
+          "name": "Temp",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.master_bedroom_thermometer_humidity",
+          "name": "Humidity",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.5179_6915_signal_strength",
+          "name": "BLE RSSI",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.master_bedroom_thermometer_battery",
+          "name": "Battery",
+          "show_name": true,
+          "show_state": true
+        }
+      ],
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Lighting & Plugs",
+              "heading_style": "title",
+              "icon": "mdi:lamp"
+            },
+            {
+              "type": "tile",
+              "entity": "light.master_bedroom_main_lights",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.master_fireplace",
+              "name": "Fireplace Plug",
+              "icon": "mdi:fireplace",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.master_christmas_tree",
+              "name": "Christmas Tree",
+              "icon": "mdi:pine-tree",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "media_player.master_bedroom_display",
+              "name": "Nest Hub Display",
+              "features": [
+                {
+                  "type": "media-player-playback"
+                },
+                {
+                  "type": "media-player-volume-slider"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Heating & Humidity",
+              "heading_style": "title",
+              "icon": "mdi:thermometer"
+            },
+            {
+              "type": "thermostat",
+              "entity": "climate.master_thermostat",
+              "show_current_as_primary": true,
+              "features": [
+                {
+                  "type": "climate-hvac-modes"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "humidifier",
+              "entity": "humidifier.master_humidifier",
+              "features": [
+                {
+                  "type": "humidifier-toggle"
+                },
+                {
+                  "type": "humidifier-modes"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.master_humidifier_low_water",
+              "name": "Low Water",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.master_humidifier_water_tank_lifted",
+              "name": "Tank Lifted",
+              "grid_options": {
+                "columns": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Automations & Trends",
+              "heading_style": "title",
+              "icon": "mdi:chart-line"
+            },
+            {
+              "type": "tile",
+              "entity": "automation.heat_master_bedroom",
+              "name": "Heat Schedule",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "automation.humidify_master_bedroom",
+              "name": "Humidify Schedule",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "automation.master_fireplace_ble_dropout_failsafe",
+              "name": "BLE Dropout Failsafe",
+              "icon": "mdi:shield-alert",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "history-graph",
+              "title": "24h Temperature & Humidity",
+              "hours_to_show": 24,
+              "entities": [
+                {
+                  "entity": "sensor.master_bedroom_thermometer_temperature",
+                  "name": "Temp",
+                  "color": "#ff7043"
+                },
+                {
+                  "entity": "sensor.master_bedroom_thermometer_humidity",
+                  "name": "Humidity",
+                  "color": "#29b6f6"
+                }
+              ],
+              "grid_options": {
+                "columns": "full",
+                "rows": 4
+              }
+            },
+            {
+              "type": "history-graph",
+              "title": "24h Govee BLE Signal",
+              "hours_to_show": 24,
+              "entities": [
+                {
+                  "entity": "sensor.5179_6915_signal_strength",
+                  "name": "BLE RSSI",
+                  "color": "#ab47bc"
+                }
+              ],
+              "grid_options": {
+                "columns": "full",
+                "rows": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Security & Exterior",
+      "path": "security",
+      "icon": "mdi:shield-home",
+      "type": "sections",
+      "max_columns": 3,
+      "badges": [
+        {
+          "type": "entity",
+          "entity": "alarm_control_panel.blink_morgan_house",
+          "name": "Blink",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "person.cody_howe",
+          "show_entity_picture": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sun.sun",
+          "show_name": true,
+          "show_state": true
+        }
+      ],
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Cameras",
+              "heading_style": "title",
+              "icon": "mdi:cctv"
+            },
+            {
+              "type": "picture-entity",
+              "entity": "camera.front_door",
+              "name": "Front Door",
+              "camera_view": "live",
+              "show_name": true,
+              "show_state": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": 4
+              }
+            },
+            {
+              "type": "picture-entity",
+              "entity": "camera.driveway",
+              "name": "Driveway",
+              "camera_view": "auto",
+              "show_name": true,
+              "show_state": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": 4
+              }
+            },
+            {
+              "type": "picture-entity",
+              "entity": "camera.garage_side_door",
+              "name": "Garage Side Door",
+              "camera_view": "auto",
+              "show_name": true,
+              "show_state": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": 4
+              }
+            },
+            {
+              "type": "picture-entity",
+              "entity": "camera.back_door",
+              "name": "Back Door",
+              "camera_view": "auto",
+              "show_name": true,
+              "show_state": false,
+              "grid_options": {
+                "columns": 12,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Blink Security",
+              "heading_style": "title",
+              "icon": "mdi:shield-lock"
+            },
+            {
+              "type": "tile",
+              "entity": "alarm_control_panel.blink_morgan_house",
+              "name": "Blink Morgan House",
+              "features": [
+                {
+                  "type": "alarm-modes"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.driveway_camera_motion_detection",
+              "name": "Driveway Motion",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.garage_side_door_camera_motion_detection",
+              "name": "Garage Side Motion",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.back_door_camera_motion_detection",
+              "name": "Back Door Motion",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "heading",
+              "heading": "Exterior & Seasonal Lighting",
+              "heading_style": "subtitle",
+              "icon": "mdi:outdoor-lamp"
+            },
+            {
+              "type": "tile",
+              "entity": "light.front_porch",
+              "name": "Front Porch",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "light.back_deck",
+              "name": "Back Deck",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.christmas_decor",
+              "name": "All Christmas Decor",
+              "icon": "mdi:pine-tree",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.christmas_lights",
+              "name": "Front Eaves",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.upstairs_christmas_tree",
+              "name": "Upstairs Tree",
+              "grid_options": {
+                "columns": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "System Health",
+      "path": "system",
+      "icon": "mdi:heart-pulse",
+      "type": "sections",
+      "max_columns": 3,
+      "badges": [
+        {
+          "type": "entity",
+          "entity": "sensor.backup_backup_manager_state",
+          "name": "Backup",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.5179_6915_signal_strength",
+          "name": "Govee RSSI",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.master_bedroom_thermometer_battery",
+          "name": "Govee Battery",
+          "show_name": true,
+          "show_state": true
+        }
+      ],
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Backups",
+              "heading_style": "title",
+              "icon": "mdi:backup-restore"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.backup_backup_manager_state",
+              "name": "Backup Manager",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.backup_last_successful_automatic_backup",
+              "name": "Last Successful Backup",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.backup_last_successful_automatic_backup_size",
+              "name": "Last Backup Size",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.backup_next_scheduled_automatic_backup",
+              "name": "Next Scheduled Backup",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Batteries",
+              "heading_style": "title",
+              "icon": "mdi:battery-heart-variant"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.master_bedroom_thermometer_battery",
+              "name": "Govee Sensor",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.driveway_battery",
+              "name": "Driveway Cam",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.garage_side_door_battery",
+              "name": "Garage Cam",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.back_door_battery",
+              "name": "Back Door Cam",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.pixel_11_pro_battery_level",
+              "name": "Pixel 11 Pro",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.lenovo_tablet_battery_level",
+              "name": "Lenovo Tablet",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.codys_ipad_battery_level",
+              "name": "Cody's iPad",
+              "grid_options": {
+                "columns": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "BLE & Connectivity",
+              "heading_style": "title",
+              "icon": "mdi:bluetooth-connect"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.5179_6915_signal_strength",
+              "name": "Govee BLE RSSI",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "history-graph",
+              "title": "48h Govee BLE Signal",
+              "hours_to_show": 48,
+              "entities": [
+                {
+                  "entity": "sensor.5179_6915_signal_strength",
+                  "name": "BLE RSSI",
+                  "color": "#ab47bc"
+                }
+              ],
+              "grid_options": {
+                "columns": "full",
+                "rows": 4
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.master_fireplace_cloud_connection",
+              "name": "Fireplace Plug",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.master_christmas_tree_cloud_connection",
+              "name": "Master Tree Plug",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.upstairs_christmas_tree_cloud_connection",
+              "name": "Upstairs Tree Plug",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "update.master_humidifier_firmware",
+              "name": "Humidifier FW",
+              "grid_options": {
+                "columns": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
