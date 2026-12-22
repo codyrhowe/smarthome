@@ -34,10 +34,13 @@ systemctl enable --now tailscaled
 if ! tailscale status >/dev/null 2>&1; then
   echo "==> Authenticating ContainerHost01 with your Tailnet..."
   echo "    Open the login link below in your browser to authorize this host."
-  tailscale up
+  tailscale up --accept-dns=false
 else
   echo "==> Tailscale is already connected."
 fi
+
+echo "==> Keeping host /etc/resolv.conf intact for Podman containers (--accept-dns=false)..."
+tailscale set --accept-dns=false
 
 echo "==> Configuring Tailscale Serve HTTPS proxy -> http://127.0.0.1:${PORT}..."
 tailscale serve --bg "${PORT}"
