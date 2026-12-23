@@ -134,7 +134,7 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 - **Notify Cody** (`script.notify_cody`) — Centralized notification wrapper targeting `notify.mobile_app_pixel_11_pro` (`mode: parallel`).
 
 ### Automations (9 in `home-assistant/automations.yaml`)
-- **Heat Master Bedroom** — Nightly schedule (`20:30` turn on `climate.master_thermostat` @ 66°F, `23:00` turn off, via `script.notify_cody`), currently `off`.
+- **Heat Master Bedroom** — Nightly schedule (`20:30` start @ 66°F only when Cody is `home`, Hallway Nest is in `heat`/`heat_cool`, BLE thermometer is online & `< 67 °F`; `23:00` unconditional hard shutoff of thermostat + plug with quiet skip if inactive; via `script.notify_cody`), currently `on`.
 - **Humidify Master Bedroom** — Nightly schedule (`21:00` turn on `humidifier.master_humidifier` in `sleep` mode, `07:30` turn off, via `script.notify_cody`), currently `off`.
 - **Master Fireplace BLE-Dropout Failsafe** — Safety shutoff (`on`): if `sensor.master_bedroom_thermometer_temperature` is `unavailable`/`unknown` for 10 min while heating, turns off `climate.master_thermostat` + `switch.master_fireplace` and alerts via `script.notify_cody`.
 - **Seasonal Christmas Decor Schedule** — Turns on `switch.christmas_decor` (all 5 seasonal switches) at `sunset`, turns off at `23:00` (`on`).
