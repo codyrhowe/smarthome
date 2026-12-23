@@ -1,6 +1,7 @@
 - id: '1770923446373'
   alias: Heat Master Bedroom
-  description: ''
+  description: Nightly Master Bedroom heating schedule targeting Master Thermostat
+    with centralized notifications.
   triggers:
   - trigger: time
     at: '20:30:00'
@@ -33,19 +34,16 @@
         - low_heat
       sequence:
       - action: climate.turn_on
-        metadata: {}
         target:
           entity_id: climate.master_thermostat
-        data: {}
       - action: climate.set_temperature
-        metadata: {}
         target:
           entity_id: climate.master_thermostat
         data:
           temperature: 66
-      - action: notify.mobile_app_pixel_11_pro
-        metadata: {}
+      - action: script.notify_cody
         data:
+          title: Master Fireplace
           message: Heat Master Bedroom Started
     - conditions:
       - condition: trigger
@@ -53,18 +51,17 @@
         - high_heat
       sequence:
       - action: climate.turn_off
-        metadata: {}
         target:
           entity_id: climate.master_thermostat
-        data: {}
-      - action: notify.mobile_app_pixel_11_pro
-        metadata: {}
+      - action: script.notify_cody
         data:
+          title: Master Fireplace
           message: Heat Master Bedroom Stopped
   mode: single
 - id: '1770932806815'
   alias: Humidify Master Bedroom
-  description: ''
+  description: Nightly Master Bedroom humidifier schedule using stable entity_id targeting
+    and centralized notifications.
   triggers:
   - trigger: time
     at: '21:00:00'
@@ -96,31 +93,29 @@
         id:
         - start_humidify
       sequence:
-      - type: turn_on
-        device_id: a1f2e0a45b47fd401027c46aec610d57
-        entity_id: 3f79ee6665b22b532b5a6eb046d268dc
-        domain: humidifier
+      - action: humidifier.turn_on
+        target:
+          entity_id: humidifier.master_humidifier
       - action: humidifier.set_mode
+        target:
+          entity_id: humidifier.master_humidifier
         data:
           mode: sleep
-        target:
-          device_id: a1f2e0a45b47fd401027c46aec610d57
-      - action: notify.mobile_app_pixel_11_pro
-        metadata: {}
+      - action: script.notify_cody
         data:
+          title: Master Humidifier
           message: Humidify Master Bedroom Started
     - conditions:
       - condition: trigger
         id:
         - stop_humidify
       sequence:
-      - type: turn_off
-        device_id: a1f2e0a45b47fd401027c46aec610d57
-        entity_id: 3f79ee6665b22b532b5a6eb046d268dc
-        domain: humidifier
-      - action: notify.mobile_app_pixel_11_pro
-        metadata: {}
+      - action: humidifier.turn_off
+        target:
+          entity_id: humidifier.master_humidifier
+      - action: script.notify_cody
         data:
+          title: Master Humidifier
           message: Humidify Master Bedroom Stopped
   mode: single
 - id: '1797027980056'
@@ -151,9 +146,209 @@
   - action: switch.turn_off
     target:
       entity_id: switch.master_fireplace
-  - action: notify.mobile_app_pixel_11_pro
+  - action: script.notify_cody
     data:
       message: Master Bedroom Thermometer has been unavailable for 10 minutes. Master
         Thermostat and Fireplace were turned off as a safety failsafe.
       title: Master Fireplace Safety Shutoff
+  mode: single
+- id: '1797984674901'
+  alias: Seasonal Christmas Decor Schedule
+  description: Turns on all 5 Christmas Decor switches (Front Eaves + 4 trees) at
+    sunset and turns them off at 23:00.
+  triggers:
+  - trigger: sun
+    event: sunset
+    id: turn_on
+  - trigger: time
+    at: '23:00:00'
+    id: turn_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - turn_on
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.christmas_decor
+    - conditions:
+      - condition: trigger
+        id:
+        - turn_off
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.christmas_decor
+  mode: single
+- id: '1797984680431'
+  alias: Front Door Courtesy Lighting
+  description: Turns on Front Porch lights for 5 minutes after dark when Nest Doorbell
+    detects motion/person or rings, without disturbing manually turned-on lights.
+  triggers:
+  - trigger: event.received
+    target:
+      entity_id: event.front_door_motion
+    options:
+      event_type:
+      - camera_person
+      - camera_motion
+  - trigger: event.received
+    target:
+      entity_id: event.front_door_chime
+    options:
+      event_type:
+      - ring
+  conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  - condition: state
+    entity_id: light.front_porch
+    state: 'off'
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.front_porch
+    data:
+      brightness_pct: 100
+  - delay:
+      minutes: 5
+  - action: light.turn_off
+    target:
+      entity_id: light.front_porch
+  mode: single
+- id: '1797984688401'
+  alias: Master Humidifier Tank Alert
+  description: Notifies Cody if the Master Bedroom humidifier is low on water or has
+    its tank lifted for 2 minutes.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.master_humidifier_low_water
+    to: 'on'
+    for:
+      minutes: 2
+    id: low_water
+  - trigger: state
+    entity_id: binary_sensor.master_humidifier_water_tank_lifted
+    to: 'on'
+    for:
+      minutes: 2
+    id: tank_lifted
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - low_water
+      sequence:
+      - action: script.notify_cody
+        data:
+          title: Master Humidifier Low Water
+          message: Master Bedroom humidifier water tank is low and needs a refill.
+    - conditions:
+      - condition: trigger
+        id:
+        - tank_lifted
+      sequence:
+      - action: script.notify_cody
+        data:
+          title: Master Humidifier Tank Lifted
+          message: Master Bedroom humidifier tank has been lifted for 2 minutes —
+            please reseat it.
+  mode: single
+- id: '1797984697951'
+  alias: Master Bedroom Pico Fireplace Toggle
+  description: Toggles the Master Fireplace smart plug when the middle Favorite (Stop)
+    button on the Master Bedroom Lutron Pico remote is pressed.
+  triggers:
+  - trigger: button.pressed
+    target:
+      entity_id: event.master_bedroom_master_bedroom_pico_stop
+  conditions: []
+  actions:
+  - action: switch.toggle
+    target:
+      entity_id: switch.master_fireplace
+  mode: single
+- id: '1797984701623'
+  alias: Low Battery & Stale Backup Watchdog
+  description: Alerts Cody when any battery-monitored camera or thermometer drops
+    low, or when no automatic Home Assistant backup has succeeded in 36 hours.
+  triggers:
+  - trigger: battery.became_low
+    target:
+      label_id: battery_monitored
+    id: battery_flag_low
+  - trigger: numeric_state
+    entity_id: sensor.master_bedroom_thermometer_battery
+    below: 20
+    id: battery_pct_low
+  - trigger: time
+    at: 09:00:00
+    id: backup_check
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - battery_flag_low
+      sequence:
+      - action: script.notify_cody
+        data:
+          title: Low Battery Alert
+          message: '{{ trigger.to_state.name }} is reporting a low battery.'
+    - conditions:
+      - condition: trigger
+        id:
+        - battery_pct_low
+      - condition: template
+        value_template: '{{ trigger.platform == ''numeric_state'' and trigger.from_state
+          is not none and is_number(trigger.from_state.state) }}'
+      sequence:
+      - action: script.notify_cody
+        data:
+          title: Low Battery Alert
+          message: Master Bedroom Thermometer battery dropped to {{ states('sensor.master_bedroom_thermometer_battery')
+            }}%.
+    - conditions:
+      - condition: trigger
+        id:
+        - backup_check
+      - condition: template
+        value_template: '{{ not has_value(''sensor.backup_last_successful_automatic_backup'')
+          or (now() - as_datetime(states(''sensor.backup_last_successful_automatic_backup''))).total_seconds()
+          > 129600 }}'
+      sequence:
+      - action: script.notify_cody
+        data:
+          title: Home Assistant Backup Alert
+          message: No successful automatic Home Assistant backup recorded in the last
+            36 hours.
+  mode: parallel
+  max: 10
+- id: '1797984704699'
+  alias: Blink Away Arming Reminder
+  description: Sends a reminder notification if Cody leaves home for 5 minutes while
+    Blink Morgan House is still disarmed.
+  triggers:
+  - trigger: state
+    entity_id: person.cody_howe
+    from: home
+    to: not_home
+    for:
+      minutes: 5
+  conditions:
+  - condition: state
+    entity_id: alarm_control_panel.blink_morgan_house
+    state: disarmed
+  actions:
+  - action: script.notify_cody
+    data:
+      title: Blink Security Reminder
+      message: You left home 5 minutes ago and Blink Morgan House is still disarmed.
   mode: single

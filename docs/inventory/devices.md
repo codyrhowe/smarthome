@@ -1,7 +1,7 @@
 # Hardware & Smart Home Device Inventory
 
 Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) via `smart-home_home-assistant` MCP.
-*(Last synced: 2026-12-14 — 4 floors, 12 areas, 30 active integrations/helpers, 49 devices, 128 entities, 4 labels.)*
+*(Last synced: 2026-12-22 — 4 floors, 13 areas, 30 active integrations/helpers, 52 devices, 141 entities, 4 labels, 9 automations.)*
 
 ---
 
@@ -11,10 +11,11 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 - **Architecture:** `amd64`
 - **Podman Mode:** `rootful` (`/etc/containers/systemd`, `crun`, `journald`, AppArmor `containers-default-0.62.2`)
 - **Storage / Data Path:** `/srv/containers`
-- **Running Containers:**
+- **Running Services & Containers:**
   - `homeassistant.service` — `ghcr.io/home-assistant/home-assistant:stable` (`2026.12.2`, config at `/srv/containers/homeassistant/config`, `Network=host`)
   - `podman-mcp.service` — `localhost/podman-mcp-server:latest` (`v0.0.15`, `:8087/mcp`)
   - `home-assistant-mcp.service` — `ghcr.io/homeassistant-ai/ha-mcp:latest` (`v9.5.0`, `:8086/mcp`)
+  - `tailscaled.service` — Native Debian Tailscale daemon (`--accept-dns=false`, `tailscale serve --bg 8123` private HTTPS proxy to Home Assistant)
 
 ---
 
@@ -40,9 +41,10 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 | **Main Floor** | Front Entry | `entry` | — | 7 |
 | **Main Floor** | Hallway | `hallway` | Nest Temp & Humidity | 4 |
 | **Main Floor** | Garage | `garage` | — | 6 |
-| **Main Floor** | Office | `office` | — | 3 |
+| **Main Floor** | Office | `office` | — | 5 |
+| **Main Floor** | Piano Room | `piano_room` | — | 2 |
 | **Main Floor** | Kitchen | `kitchen` | — | 0 |
-| **Basement** (`basement`, Level -1) | Basement Family Room | `basement_family_room` | — | 1 |
+| **Basement** (`basement`, Level -1) | Basement Family Room | `basement_family_room` | — | 3 |
 | **Exterior** (`exterior`) | Back Deck | `back_deck` | — | 12 |
 | **Exterior** | Driveway | `driveway` | — | 6 |
 | **Exterior** | Front Eaves | `front_eaves` | — | 1 |
@@ -72,7 +74,9 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 | **Office** | Smart Bridge (`Smart Bridge 2`) | Lutron | `L-BDGPRO2-WH` | `lutron_caseta` | Lutron Clear Connect hub |
 | **Office** | Google Streamer Office | Google Inc. | Chromecast HD | `cast` | Media player |
 | **Office** | Office Speaker | Google Inc. | Google Home Mini | `cast` | Smart speaker |
+| **Office** | 3D Printer | Feit Electric (`tuya`) | Smart Indoor Plug | `tuya` | `switch.3d_printer_socket` (`Critical` label; excluded from `Christmas Decor`) |
 | **Office** | `hci0` Bluetooth Adapter | Broadcom Corp | `BCM20702A0` (`0a5c:21e8`) | `bluetooth` | Host USB Bluetooth radio |
+| **Piano Room** | Piano Room Christmas Tree | Feit Electric (`tuya`) | Smart Indoor Plug | `tuya` | `switch.piano_room_christmas_tree_socket` (`Seasonal` label; member of `switch.christmas_decor`) |
 
 ### Upstairs & Basement
 
@@ -81,6 +85,7 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 | **Upstairs** | Google Streamer Upstairs | Google | Google TV Streamer | `cast` | Media player |
 | **Upstairs** | Upstairs Christmas Tree | TP-Link | `HS103` | `tplink` | Seasonal smart plug (`Seasonal` label; member of `switch.christmas_decor`) |
 | **Basement Family Room** | Basement Google Streamer | Google | Google TV Streamer | `cast` | Media player |
+| **Basement Family Room** | Basement Tree | Feit Electric (`tuya`) | Smart Indoor Plug | `tuya` | `switch.basement_tree_socket` (`Seasonal` label; member of `switch.christmas_decor`) |
 
 ### Exterior
 
@@ -120,7 +125,7 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
   - `generic_thermostat` — **Master Thermostat** (`climate.master_thermostat`; `min_cycle_duration: 5m`, `max_cycle_duration: 45m`, `cycle_cooldown: 10m`, `keep_alive: 5m`)
   - `group` (`light`) — **Front Porch** (`light.front_porch` → `Porch A–C`)
   - `group` (`light`) — **Back Deck** (`light.back_deck` → `Deck A–E`)
-  - `group` (`switch`) — **Christmas Decor** (`switch.christmas_decor` → `Eaves Plugs`, `Upstairs Christmas Tree`, `Master Christmas Tree`)
+  - `group` (`switch`) — **Christmas Decor** (`switch.christmas_decor` → `Eaves Plugs`, `Upstairs Christmas Tree`, `Master Christmas Tree`, `Basement Tree`, `Piano Room Christmas Tree`)
 - **Labels (4):** `Seasonal`, `Exterior Lighting`, `Critical`, `Battery Monitored`.
 - **Core / Built-in Services:** `sun`, `go2rtc`, `backup`, `shopping_list`, `met` (Weather), `radio_browser`, `google_translate`, `marketplace`, `analytics`.
 - **Ignored Entries (`not_loaded`):** Old Raspberry Pi Bluetooth (`hci1`), `Nathan’s HomePod (HomePod Mini)` (`apple_tv`), `43" Crystal UHD` (`samsungtv`), `Smart Bridge Pro 2` (`homekit_controller`), `Bose LS Ultra Speaker` (`dlna_dmr`), `Bedroom` (`dlna_dmr`).
@@ -128,10 +133,16 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 ### Scripts (1 in `home-assistant/scripts.yaml`)
 - **Notify Cody** (`script.notify_cody`) — Centralized notification wrapper targeting `notify.mobile_app_pixel_11_pro` (`mode: parallel`).
 
-### Automations (3 in `home-assistant/automations.yaml`)
-- **Heat Master Bedroom** — Nightly schedule (`20:30` turn on `climate.master_thermostat` @ 66°F, `23:00` turn off), currently `off`.
-- **Humidify Master Bedroom** — Nightly schedule (`21:00` turn on `Master Humidifier` in `sleep` mode, `07:30` turn off), currently `off`.
-- **Master Fireplace BLE-Dropout Failsafe** — Safety shutoff (`on`): if `sensor.master_bedroom_thermometer_temperature` is `unavailable`/`unknown` for 10 min while heating, turns off `climate.master_thermostat` + `switch.master_fireplace` and alerts `Pixel 11 Pro`.
+### Automations (9 in `home-assistant/automations.yaml`)
+- **Heat Master Bedroom** — Nightly schedule (`20:30` turn on `climate.master_thermostat` @ 66°F, `23:00` turn off, via `script.notify_cody`), currently `off`.
+- **Humidify Master Bedroom** — Nightly schedule (`21:00` turn on `humidifier.master_humidifier` in `sleep` mode, `07:30` turn off, via `script.notify_cody`), currently `off`.
+- **Master Fireplace BLE-Dropout Failsafe** — Safety shutoff (`on`): if `sensor.master_bedroom_thermometer_temperature` is `unavailable`/`unknown` for 10 min while heating, turns off `climate.master_thermostat` + `switch.master_fireplace` and alerts via `script.notify_cody`.
+- **Seasonal Christmas Decor Schedule** — Turns on `switch.christmas_decor` (all 5 seasonal switches) at `sunset`, turns off at `23:00` (`on`).
+- **Front Door Courtesy Lighting** — Turns on `light.front_porch` at `100%` for `5 min` on Nest Doorbell motion/person/ring after dark if currently `off` (`on`).
+- **Master Humidifier Tank Alert** — Alerts via `script.notify_cody` if `low_water` or `water_tank_lifted` stays `on` for `2 min` (`on`).
+- **Master Bedroom Pico Fireplace Toggle** — Pressing middle Favorite (`Stop`) button on Lutron Pico toggles `switch.master_fireplace` (`on`).
+- **Low Battery & Stale Backup Watchdog** — Alerts via `script.notify_cody` on `battery.became_low` (`label_id: battery_monitored`), Govee battery `< 20%`, or automatic backup stale `> 36h` at `09:00` daily (`on`).
+- **Blink Away Arming Reminder** — Alerts via `script.notify_cody` if Cody is `not_home` for `5 min` while Blink is `disarmed` (`on`).
 
 ---
 
