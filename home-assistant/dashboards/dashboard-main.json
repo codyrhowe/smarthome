@@ -21,8 +21,22 @@
         },
         {
           "type": "entity",
+          "entity": "sensor.indoor_temperature",
+          "name": "Indoor Temp",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
           "entity": "alarm_control_panel.blink_morgan_house",
           "name": "Blink",
+          "show_name": true,
+          "show_state": true
+        },
+        {
+          "type": "entity",
+          "entity": "sensor.hallway_temperature",
+          "name": "Hallway Temp",
           "show_name": true,
           "show_state": true
         },
@@ -142,6 +156,39 @@
               "tap_action": {
                 "action": "navigate",
                 "navigation_path": "/dashboard-main/master-bedroom"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.indoor_temperature",
+              "name": "Indoor Temperature",
+              "icon": "mdi:home-thermometer",
+              "features": [
+                {
+                  "type": "trend-graph",
+                  "hours_to_show": 24
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.hallway_temperature",
+              "name": "Hallway",
+              "icon": "mdi:thermometer",
+              "grid_options": {
+                "columns": 6
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.master_bedroom_thermometer_temperature",
+              "name": "Master Bedroom",
+              "icon": "mdi:thermometer",
+              "grid_options": {
+                "columns": 6
               }
             },
             {
