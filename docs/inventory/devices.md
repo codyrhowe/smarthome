@@ -1,7 +1,7 @@
 # Hardware & Smart Home Device Inventory
 
 Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) via `smart-home_home-assistant` MCP.
-*(Last synced: 2026-12-22 — 4 floors, 13 areas, 30 active integrations/helpers, 52 devices, 141 entities, 4 labels, 9 automations.)*
+*(Last synced: 2026-12-23 — 4 floors, 13 areas, 31 active integrations/helpers, 52 devices, 142 entities, 4 labels, 9 automations.)*
 
 ---
 
@@ -119,10 +119,11 @@ Live inventory captured from `ContainerHost01` and Home Assistant (`2026.12.2`) 
 
 ## Active Integrations, Helpers & Automations
 
-### Integrations, Helpers & Labels (30 Loaded, 6 Ignored)
+### Integrations, Helpers & Labels (31 Loaded, 6 Ignored)
 - **Device / Hub Integrations:** `lutron_caseta`, `tplink` (×3), `tuya`, `nest` (*Morgan House*), `blink`, `vesync`, `govee_ble`, `samsungtv`, `cast`, `bluetooth`, `thread`, `mobile_app` (×4).
 - **Virtual Helpers (UI Config Entries):**
   - `generic_thermostat` — **Master Thermostat** (`climate.master_thermostat`; `min_cycle_duration: 5m`, `max_cycle_duration: 45m`, `cycle_cooldown: 10m`, `keep_alive: 5m`)
+  - `min_max` (`mean`) — **Indoor Temperature** (`sensor.indoor_temperature` → average of `sensor.hallway_temperature` & `sensor.master_bedroom_thermometer_temperature`)
   - `group` (`light`) — **Front Porch** (`light.front_porch` → `Porch A–C`)
   - `group` (`light`) — **Back Deck** (`light.back_deck` → `Deck A–E`)
   - `group` (`switch`) — **Christmas Decor** (`switch.christmas_decor` → `Eaves Plugs`, `Upstairs Christmas Tree`, `Master Christmas Tree`, `Basement Tree`, `Piano Room Christmas Tree`)
